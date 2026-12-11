@@ -695,6 +695,33 @@ async function eliminarActividad(id){
   renderModal();
   cargarActividades();
 }
+// Borrado rápido desde la tarjeta (cruz ×). Solo aparece en modo editor.
+function btnBorrarRapidoHtml(idsStr, derecha){
+  if(!puedeEditar()) return "";
+  return `<button type="button" title="Eliminar actividad" aria-label="Eliminar actividad" onclick="event.stopPropagation(); eliminarRapido('${idsStr}')" style="position:absolute; top:5px; right:${derecha}px; width:22px; height:22px; border-radius:50%; border:1px solid var(--line); background:#fff; color:#b3261e; font-size:15px; line-height:1; font-weight:700; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center; z-index:2;">×</button>`;
+}
+async function eliminarRapido(idsStr){
+  if(!puedeEditar()){ alert("Activá el modo editor (arriba a la derecha) para eliminar."); return; }
+  const miembros = idsStr.split(",").map(id => actividades.find(a=>a.id===id)).filter(Boolean);
+  if(miembros.length===0) return;
+  const a = miembros[0];
+  const f = (typeof a.fecha === "string") ? a.fecha.split("-").reverse().join("/") : "";
+  const msg = miembros.length>1
+    ? `¿Eliminar "${a.titulo}" (${f})?\nEstá compartida entre ${miembros.length} programas: se borran las ${miembros.length} copias.`
+    : `¿Eliminar "${a.titulo}" (${f})?`;
+  if(!confirm(msg)) return;
+  let consulta = null;
+  if(miembros.length===1 && a.grupoId){
+    const enGrupo = actividades.filter(x=>x.grupoId===a.grupoId).length;
+    if(enGrupo>1 && confirm(`Esta actividad es parte de un grupo de ${enGrupo} (por repetición y/o varios programas).\nAceptar: borrar TODAS las del grupo. Cancelar: borrar solo esta.`)){
+      consulta = sb.from("actividades").delete().eq("grupo_id", a.grupoId);
+    }
+  }
+  if(!consulta) consulta = sb.from("actividades").delete().in("id", miembros.map(m=>m.id));
+  const { error } = await consulta;
+  if(error){ console.error(error); alert("No se pudo eliminar."); return; }
+  cargarActividades();
+}
 function abrirNuevaTarea(){
   if(!currentUser){ abrirLogin(); return; }
   if(!modoEditor){ alert("Activá el modo editor (arriba a la derecha) para agregar o editar."); return; }
@@ -1765,7 +1792,8 @@ function actividadCardHtmlGrupo(miembros, expanded){
   const idsStr = miembros.map(m=>m.id).join(",");
   const susp = miembros.every(m=>m.suspendida);
   return `
-    <div onclick="abrirGrupoIds('${idsStr}')" style="${susp?"opacity:.45; background-image:repeating-linear-gradient(135deg, transparent 0 9px, rgba(179,38,30,.10) 9px 11px); ":""}position:relative; border:1px solid var(--line); border-radius:8px; padding:10px 40px 10px 12px; margin-bottom:8px; cursor:pointer; background:#fff; min-height:92px;">
+    <div onclick="abrirGrupoIds('${idsStr}')" style="${susp?"opacity:.45; background-image:repeating-linear-gradient(135deg, transparent 0 9px, rgba(179,38,30,.10) 9px 11px); ":""}position:relative; border:1px solid var(--line); border-radius:8px; padding:10px ${puedeEditar()?64:40}px 10px 12px; margin-bottom:8px; cursor:pointer; background:#fff; min-height:92px;">
+      ${btnBorrarRapidoHtml(idsStr, 40)}
       <div style="position:absolute; top:0; right:0; bottom:0; width:34px; background:${fondo}; border-radius:0 7px 7px 0; display:flex; align-items:center; justify-content:center; overflow:hidden;">
         <span style="writing-mode:vertical-rl; text-orientation:mixed; color:#fff; font-size:8px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; text-shadow:0 1px 2px rgba(0,0,0,.3);">${siglas}</span>
       </div>
@@ -1784,7 +1812,8 @@ function actividadCardHtml(a, expanded){
   const estado = a.tramiteEstado ? estadoById(a.tramiteEstado) : null;
   const susp = !!a.suspendida;
   return `
-    <div onclick="abrirEdicion('${a.id}')" style="${susp?"opacity:.45; background-image:repeating-linear-gradient(135deg, transparent 0 9px, rgba(179,38,30,.10) 9px 11px); ":""}position:relative; border:1px solid ${p.color}55; border-radius:8px; padding:10px 34px 10px 12px; margin-bottom:8px; cursor:pointer; background:#fff; min-height:92px;">
+    <div onclick="abrirEdicion('${a.id}')" style="${susp?"opacity:.45; background-image:repeating-linear-gradient(135deg, transparent 0 9px, rgba(179,38,30,.10) 9px 11px); ":""}position:relative; border:1px solid ${p.color}55; border-radius:8px; padding:10px ${puedeEditar()?58:34}px 10px 12px; margin-bottom:8px; cursor:pointer; background:#fff; min-height:92px;">
+      ${btnBorrarRapidoHtml(a.id, 32)}
       <div style="position:absolute; top:0; right:0; bottom:0; width:26px; background:${p.color}; border-radius:0 7px 7px 0; display:flex; align-items:center; justify-content:center; overflow:hidden;">
         <span style="writing-mode:vertical-rl; text-orientation:mixed; color:#fff; font-size:9px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap;">${p.sigla || p.corto}</span>
       </div>

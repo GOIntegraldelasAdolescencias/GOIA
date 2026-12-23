@@ -86,6 +86,80 @@
   .team-item-sin b{display:block; font-size:13px;}
   .rol-sin{font-size:11.5px; color:var(--accent); font-weight:700;}
   .org-line-sin{font-size:12.5px;}
+
+  /* ---- Mapa GOPIA: marco centrado ---- */
+  .sinoptico.nivel1{text-align:center;}
+  .marco-gopia{background:var(--accent-soft); border:3px solid var(--accent); border-radius:50% / 120px; box-shadow:0 0 0 5px #fff, 0 0 0 8px var(--accent); padding:44px 34px 44px; margin:14px auto 28px; max-width:920px; position:relative;}
+  .marco-gopia > .titulo-l1{background:none; color:var(--accent); font-size:18px; padding:2px 8px; margin:0 0 10px;}
+  .marco-gopia .contenido{margin:0 auto; text-align:left;}
+  .marco-gopia .team-grid-sin{max-width:560px; margin:8px auto 4px;}
+  .prog-zona{margin-top:14px;}
+  .orbita{position:relative; width:100%; max-width:460px; margin:0 auto; aspect-ratio:460/320; display:none;}
+  .prog-abierto .orbita{display:block;}
+  .orbita svg{position:absolute; inset:0; width:100%; height:100%;}
+  .orb-hub, .orb-b{position:absolute; transform:translate(-50%,-50%); cursor:pointer; user-select:none; text-align:center; line-height:1.25;}
+  .orb-hub{left:50%; top:50%; z-index:3; font-weight:800; font-size:15px; color:#fff; background:var(--accent); padding:8px 22px; border-radius:999px; white-space:nowrap;}
+  .orb-b{z-index:2; font-weight:700; font-size:12px; color:var(--accent); background:#fff; border:2px solid var(--accent); border-radius:999px; padding:6px 12px; max-width:31%;}
+  .orb-b.activa{background:var(--accent); color:#fff;}
+  .orb-hub:focus-visible, .orb-b:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .prog-cerrado .orb-hub-solo{display:flex; justify-content:center;}
+  .hub-solo{display:flex; justify-content:center; margin:6px 0 4px;}
+  .prog-abierto .hub-solo{display:none;}
+  .prog-det{list-style:none; margin:14px auto 0; padding:0; max-width:none; display:none;}
+  .prog-abierto .prog-det{display:block;}
+  .prog-det > li.plegado{display:none;}
+  .prog-det > li{margin:0 0 16px; padding:0; position:relative;}
+  .marco-gopia .rama{padding:0; text-align:center;}
+  .marco-gopia .rama::before, .marco-gopia .rama > li::before{display:none;}
+  .marco-gopia .rama > li{padding-left:0; margin-bottom:12px;}
+  .marco-gopia .titulo-l2{color:#fff; background:var(--accent); border-radius:999px; padding:6px 18px;}
+  .marco-gopia .titulo-l3{display:inline-block; background:#fff; border:2px solid var(--accent); border-radius:999px; padding:5px 14px; color:var(--accent); margin-bottom:8px;}
+  .marco-gopia .contenido{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 16px; max-width:620px; margin:0 auto 6px;}
+  .marco-gopia .rama .rama .contenido{background:var(--accent-soft);}
+  .marco-gopia .ef-item > .contenido{background:#fff;}
+  .marco-gopia .team-grid-sin{background:none;}
+
+  /* ---- Dentro de un programa: hilos hacia la derecha ---- */
+  .prog-det > li > .titulo-l2{margin-bottom:12px;}
+  .prog-det > li > ul.rama{display:flex; flex-direction:column; align-items:center; gap:10px; margin:0;}
+  .prog-det > li > ul.rama > li{display:flex; flex-direction:column; align-items:center; margin:0; padding:0; width:100%;}
+  .prog-det li.con-hijos{display:grid; grid-template-columns:auto auto; justify-content:center; align-items:center; column-gap:0; text-align:left;}
+  .prog-det > li > ul.rama > li.con-hijos{display:grid; width:auto;}
+  .prog-det li.con-hijos > [class*="titulo-"]{grid-column:1; grid-row:1 / span 2; position:relative; align-self:center; margin:0; text-align:center;}
+  .prog-det li.con-hijos > [class*="titulo-"]::after{content:""; position:absolute; left:100%; top:50%; width:20px; margin-top:-1.5px; border-top:3px solid #B8B6A8;}
+  .prog-det li.con-hijos > .contenido{grid-column:2; grid-row:1; margin:0 0 8px 36px; max-width:340px;}
+  .prog-det li.con-hijos > ul.rama{grid-column:2; grid-row:2; position:relative; display:block; margin:0 0 0 16px; padding:0 0 0 20px; text-align:left; border-left:3px solid #B8B6A8;}
+  .prog-det li.con-hijos > ul.rama > li{position:relative; display:flex; flex-direction:column; align-items:flex-start; margin:0; padding:6px 0; width:auto;}
+  .prog-det li.con-hijos > ul.rama > li::after{content:""; position:absolute; left:-20px; top:22px; width:20px; margin-top:-1.5px; border-top:3px solid #B8B6A8;}
+  .prog-det li.con-hijos > ul.rama > li.con-hijos{display:grid; align-items:center; justify-content:start;}
+  .prog-det li.con-hijos > ul.rama > li:first-child{padding-top:0;}
+  .prog-det li.con-hijos > ul.rama > li:first-child::after{top:16px;}
+  .prog-det li.con-hijos > ul.rama > li:last-child{padding-bottom:0;}
+  .prog-det li.con-hijos > [class*="titulo-"], .prog-det li.con-hijos > ul.rama > li > [class*="titulo-"]{max-width:240px;}
+  .prog-det li.con-hijos{max-width:100%; grid-template-columns:auto minmax(0,1fr);}
+  .prog-det li.con-hijos > ul.rama::before{display:none;}
+  .prog-det li.con-hijos > ul.rama > li > .contenido{margin:6px 0 0 4px; max-width:340px;}
+  .prog-det li.con-hijos > ul.rama > li > [class*="titulo-"]{margin:0;}
+  .prog-det .burbujas{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-start; margin:8px 0 2px;}
+  .prog-det .burbujas span{display:inline-block; background:#fff; border:2px solid var(--accent); color:var(--accent); font-weight:700; font-size:12px; border-radius:999px; padding:4px 12px;}
+  .prog-det .contenido .burbujas{background:none;}
+  @media (max-width:600px){
+    .marco-gopia{border-radius:40px; padding:28px 14px;}
+    .orbita{aspect-ratio:auto; display:none; flex-wrap:wrap; justify-content:center; gap:8px; max-width:none;}
+    .prog-abierto .orbita{display:flex;}
+    .orbita svg{display:none;}
+    .orb-hub, .orb-b{position:static; transform:none; max-width:none;}
+    .orbita .orb-hub{display:none;}
+    .prog-abierto .hub-solo{display:flex;}
+    .prog-det li.con-hijos, .prog-det > li > ul.rama > li.con-hijos, .prog-det li.con-hijos > ul.rama > li.con-hijos{display:flex; flex-direction:column; align-items:center;}
+    .prog-det li.con-hijos > [class*="titulo-"]::after{display:none;}
+    .prog-det li.con-hijos > .contenido{margin:8px 0 0; max-width:none;}
+    .prog-det li.con-hijos > ul.rama{padding:10px 0 0; margin:0; border-left:0; text-align:center;}
+    .prog-det li.con-hijos > ul.rama > li{align-items:center;}
+    .prog-det li.con-hijos > ul.rama > li::before, .prog-det li.con-hijos > ul.rama > li::after{display:none;}
+    .prog-det li.con-hijos > ul.rama > li > .contenido{margin:6px 0 0; max-width:none;}
+    .prog-det .burbujas{justify-content:center;}
+  }
   `;
   document.head.appendChild(st);
 })();
@@ -150,6 +224,7 @@ function rellenarOrgsSinoptico(){
 }
 
 /* ===== Mapa desplegable ===== */
+let mapaProgAbierto = false;
 const mapaPlegadoEstado = {};   // clave (camino de títulos) -> true si está plegado
 function mapaTituloDe(el){ return el.querySelector(':scope > [class*="titulo-"]'); }
 function mapaClave(el){
@@ -176,6 +251,7 @@ function mapaActivarPlegable(){
     el.classList.toggle('plegado', !!mapaPlegadoEstado[k]);
     const t = mapaTituloDe(el); if(t) t.setAttribute('aria-expanded', mapaPlegadoEstado[k] ? 'false' : 'true');
   });
+  mapaSyncOrbita();
 }
 function mapaAlternar(el){
   const k = mapaClave(el);
@@ -185,11 +261,13 @@ function mapaAlternar(el){
 }
 function mapaExpandirTodo(abrir){
   const raiz = document.querySelector('.sinoptico.nivel1'); if(!raiz) return;
+  mapaProgAbierto = !!abrir;
   raiz.querySelectorAll('.plegable').forEach(el => {
     mapaPlegadoEstado[mapaClave(el)] = !abrir;
     el.classList.toggle('plegado', !abrir);
     const t = mapaTituloDe(el); if(t) t.setAttribute('aria-expanded', abrir ? 'true' : 'false');
   });
+  mapaSyncOrbita();
 }
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('.sinoptico [class*="titulo-"]');
@@ -203,6 +281,35 @@ document.addEventListener('keydown', e => {
   if(!t) return;
   const el = t.parentElement;
   if(el && el.classList.contains('plegable')){ e.preventDefault(); mapaAlternar(el); }
+});
+
+
+function mapaSyncOrbita(){
+  const m = document.getElementById('marco-gopia'); if(!m) return;
+  m.classList.toggle('prog-abierto', mapaProgAbierto); m.classList.toggle('prog-cerrado', !mapaProgAbierto);
+  m.querySelectorAll('[data-hub]').forEach(h => h.setAttribute('aria-expanded', mapaProgAbierto ? 'true' : 'false'));
+  m.querySelectorAll('.orb-b').forEach(b => {
+    const li = m.querySelector('.prog-det > li[data-pid="'+b.dataset.pid+'"]');
+    b.classList.toggle('activa', !!li && !li.classList.contains('plegado'));
+  });
+}
+function mapaOrbitaAccion(el){
+  if(el.dataset.hub){ mapaProgAbierto = !mapaProgAbierto; mapaSyncOrbita(); return true; }
+  if(el.dataset.pid){
+    const li = document.querySelector('#marco-gopia .prog-det > li[data-pid="'+el.dataset.pid+'"]');
+    if(li){ mapaAlternar(li); mapaSyncOrbita(); if(!li.classList.contains('plegado')) li.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+    return true;
+  }
+  return false;
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('#marco-gopia .orb-hub, #marco-gopia .orb-b');
+  if(el) mapaOrbitaAccion(el);
+});
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  const el = e.target.closest && e.target.closest('#marco-gopia .orb-hub, #marco-gopia .orb-b');
+  if(el){ e.preventDefault(); mapaOrbitaAccion(el); }
 });
 
 function mapaRedactar(texto){
@@ -278,10 +385,27 @@ function descargarInformeMapa(){
   URL.revokeObjectURL(url);
 }
 
+function mapaDescHtml(desc, raw, titulo){
+  if(raw) return desc;
+  const corto = t => t.length > 0 && t.length <= 60 && !/[:;]/.test(t) && !/\.$/.test(t) && t.split(/\s+/).length <= 6;
+  const burb = arr => `<div class="burbujas">${arr.map(n => `<span>${n}</span>`).join('')}</div>`;
+  const partes = desc.split(/<br\s*\/?>(?:\s*<br\s*\/?>)+/);   // intro<br/><br/>nombres
+  const lista = x => x.split(/<br\s*\/?>/).map(v => v.trim()).filter(Boolean);
+  if(partes.length === 2){
+    const nombres = lista(partes[1]);
+    if(nombres.length && nombres.every(corto)) return `<p>${partes[0]}</p>${burb(nombres)}`;
+  }
+  const todos = lista(desc);
+  if(todos.length >= 2 && todos.every(corto)) return burb(todos);
+  if(titulo === 'Administrativos' && todos.length === 1 && corto(todos[0])) return burb(todos);
+  return `<p>${desc}</p>`;
+}
+
 function renderNodoGestion(g, claseTitulo){
-  const bloque = `${g.desc ? `<div class="contenido"><p>${g.desc}</p></div>` : ""}`
-    + (g.sub && g.sub.length ? `<ul class="rama">${g.sub.map(s => `<li><span class="titulo-l3">${s.titulo}</span><div class="contenido">${s.raw ? s.desc : `<p>${s.desc}</p>`}</div></li>`).join('')}</ul>` : "");
-  return `<li><span class="${claseTitulo}">${g.titulo}</span>${bloque}</li>`;
+  const tieneSub = g.sub && g.sub.length;
+  const bloque = `${g.desc ? `<div class="contenido">${mapaDescHtml(g.desc, false, g.titulo)}</div>` : ""}`
+    + (tieneSub ? `<ul class="rama">${g.sub.map(s => `<li><span class="titulo-l3">${s.titulo}</span><div class="contenido">${mapaDescHtml(s.desc, !!s.raw, s.titulo)}</div></li>`).join('')}</ul>` : "");
+  return `<li${tieneSub ? ' class="con-hijos"' : ''}><span class="${claseTitulo}">${g.titulo}</span>${bloque}</li>`;
 }
 
 function recargarMapaOrgs(){ mapaOrgsCache = null; mapaOrgsLoading = false; renderRoot(); }
@@ -294,9 +418,9 @@ function renderMapa(){
   let out = `<button class="report-btn" onclick="descargarInformeMapa()">⬇ Descargar informe completo (Word)</button>`;
   out += `<button class="navbtn" style="width:auto; padding:0 12px; font-size:12px; font-weight:600; margin-bottom:14px;" onclick="recargarMapaOrgs()">↻ Recargar organizaciones</button>`;
   out += `<span class="map-ctrl"><button class="navbtn" style="width:auto; padding:0 12px; font-size:12px; font-weight:600;" onclick="mapaExpandirTodo(true)">Expandir todo</button><button class="navbtn" style="width:auto; padding:0 12px; font-size:12px; font-weight:600;" onclick="mapaExpandirTodo(false)">Contraer todo</button></span>`;
+  const ORB_POS = [[50.0, 13.1, 230, 42], [82.0, 31.6, 377, 101], [82.0, 68.4, 377, 219], [50.0, 86.9, 230, 278], [18.0, 68.4, 83, 219], [18.0, 31.6, 83, 101]];
   out += `<ul class="sinoptico nivel1">`;
-
-  out += `<li>
+  out += `<li class="marco-gopia${mapaProgAbierto ? ' prog-abierto' : ' prog-cerrado'}" id="marco-gopia">
     <span class="titulo-l1">Gerencia Operativa — GOPIA</span>
     <div class="contenido">
       <p>Se conforma con este equipo y con cada uno de los seis programas.</p>
@@ -304,11 +428,14 @@ function renderMapa(){
         ${MAPA_TEAM.map((t, i) => `<div class="team-item-sin${i === 0 ? ' destacado' : ''}"><b>${t.nombre}</b><div class="rol-sin">${t.rol}</div>${t.resp}</div>`).join('')}
       </div>
     </div>
-  </li>`;
-
-  out += `<li>
-    <span class="titulo-l1">Programas</span>
-    <ul class="rama">
+    <div class="prog-zona">
+      <div class="hub-solo"><span class="orb-hub" style="position:static; transform:none;" role="button" tabindex="0" aria-expanded="${mapaProgAbierto}" data-hub="1">Programas</span></div>
+      <div class="orbita">
+        <svg viewBox="0 0 460 320" preserveAspectRatio="none" aria-hidden="true">${ORB_POS.map(p => `<line x1="230" y1="160" x2="${p[2]}" y2="${p[3]}" stroke="#B8B6A8" stroke-width="3"/>`).join('')}</svg>
+        <span class="orb-hub" role="button" tabindex="0" aria-expanded="${mapaProgAbierto}" data-hub="1">Programas</span>
+        ${MAPA_PROGRAMA_ORDEN.map((pid, i) => `<span class="orb-b" role="button" tabindex="0" data-pid="${pid}" style="left:${ORB_POS[i][0]}%; top:${ORB_POS[i][1]}%">${MAPA_PROGRAMAS[pid].nombre}</span>`).join('')}
+      </div>
+      <ul class="prog-det">
       ${MAPA_PROGRAMA_ORDEN.map(pid => {
         const p = MAPA_PROGRAMAS[pid];
         const gestiones = MAPA_GESTIONES_PROGRAMA[pid] || [];
@@ -322,7 +449,7 @@ function renderMapa(){
         sub += `<li><span class="titulo-l3">Cómo se gestiona</span><div class="contenido"><p>${p.gestion}</p></div></li>`;
 
         if(gestiones.length){
-          sub += `<li><span class="titulo-l3">Gestiones propias</span><ul class="rama">
+          sub += `<li class="con-hijos"><span class="titulo-l3">Gestiones propias</span><ul class="rama">
             ${gestiones.map(g => renderNodoGestion(g, "titulo-l3")).join('')}
           </ul></li>`;
         }
@@ -336,9 +463,10 @@ function renderMapa(){
         }
 
         sub += `</ul>`;
-        return `<li>${sub}</li>`;
+        return `<li data-pid="${pid}">${sub}</li>`;
       }).join('')}
-    </ul>
+      </ul>
+    </div>
   </li>`;
 
   out += `</ul>`;
